@@ -6,7 +6,7 @@ namespace RetailManagementSystem.ViewModels
 {
     public class NavigationVM : ViewModelBase
     {
-        private object _currentView = new HomeVM();
+        private object _currentView;
         public object CurrentView
         {
             get { return _currentView; }
@@ -22,7 +22,7 @@ namespace RetailManagementSystem.ViewModels
         public ICommand OrdersCommand { get; set; }
 
         private void Home(object obj) => CurrentView = new HomeVM();
-        private void Customer(object obj) => CurrentView = new CustomerVM();
+        private void Customer(object obj) => CurrentView = App.GetService<CustomerVM>();
         private void Product(object obj) => CurrentView = new ProductVM();
         private void Order(object obj) => CurrentView = new OrderVM();
 
@@ -35,7 +35,7 @@ namespace RetailManagementSystem.ViewModels
 
 
             // Startup Page
-            CurrentView = new HomeVM();
+            CurrentView = App.GetService<HomeVM>();
         }
     }
 }

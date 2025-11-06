@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using RetailManagementSystem.Interfaces;
 using RetailManagementSystem.Repositories;
+using RetailManagementSystem.ViewModels;
 using System;
 using System.Windows;
 
@@ -8,28 +9,41 @@ namespace RetailManagementSystem
 {
     public partial class App : Application
     {
-        public App()
-        {
-            IServiceCollection services = new ServiceCollection();
+        public static IServiceProvider? _serviceProvider { get; private set; }
 
-            // repositories 
-            services.AddTransient(typeof(IGenericRepository<>),typeof(GenericRepository<>));
-            services.AddTransient<IProductRepository, ProductRepository>();
-            services.AddTransient<ICustomerRepository, CustomerRepository>();
-
-
-            // unit of work 
-            services.AddTransient<IUnitOfWork, UnitOfWork>();
-
-
-
-        }
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
+            var services= new ServiceCollection();
+            ConfigureServices(services);
+
             // Enable binding error logging
             System.Diagnostics.PresentationTraceSources.DataBindingSource.Switch.Level = System.Diagnostics.SourceLevels.Critical;
+        }
+
+        private void ConfigureServices(ServiceCollection services)
+        {
+            // Register Database context
+            services.AddScoped<RetailDbContext>();
+
+            // Unit of Work and Repositories
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            // Register ViewModels 
+            services.AddTransient<CustomerVM>();
+            services.AddTransient<ProductVM>();
+            services.AddTransient<OrderVM>();
+            services.AddTransient<HomeVM>();
+            services.AddSingleton<NavigationVM>();
+
+            _serviceProvider = services.BuildServiceProvider();
+
+        }
+
+        public static T GetService<T>() where T : class
+        {
+            return _serviceProvider!.GetRequiredService<T>();
         }
     }
 }

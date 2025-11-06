@@ -190,7 +190,7 @@ namespace RetailManagementSystem.ViewModels
                 SelectedProduct.Category = ProductCategory ?? SelectedProduct.Category;
                 SelectedProduct.Price = ProductPrice;
 
-                await _unitOfWork.Products.UpdateAsync(SelectedProduct);
+                _unitOfWork.Products.UpdateAsync(SelectedProduct);
                 _unitOfWork.Complete();
 
                 await LoadPagedProductsAsync();
@@ -219,7 +219,7 @@ namespace RetailManagementSystem.ViewModels
             {
                 try
                 {
-                    await _unitOfWork.Products.DeleteAsync(SelectedProduct);
+                     _unitOfWork.Products.DeleteAsync(SelectedProduct);
                     _unitOfWork.Complete();
                     await LoadPagedProductsAsync();
                     MessageBox.Show("Product deleted successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);

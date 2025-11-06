@@ -15,7 +15,7 @@ namespace RetailManagementSystem.ViewModels
 {
     public class CustomerVM : ViewModelBase
     {
-        private readonly UnitOfWork _unitOfWork;
+        private readonly IUnitOfWork _unitOfWork;
         public PaginationVM Pagination { get; set; } = new PaginationVM();
 
         private string _filterText;
@@ -116,9 +116,9 @@ namespace RetailManagementSystem.ViewModels
         public ICommand MultipleDeleteCommand { get; }
         public ICommand RefreshCommand { get; }
 
-        public CustomerVM()
+        public CustomerVM(IUnitOfWork unitOfWork)
         {
-            _unitOfWork = new UnitOfWork(new RetailDbContext());
+            _unitOfWork = unitOfWork;
 
             ShowWindowCommand = new RelayCommand(_ => ShowAddCustomerWindow());
             AddCustomerCommand = new RelayCommand(async param => await AddCustomerAsync(param));
@@ -160,7 +160,7 @@ namespace RetailManagementSystem.ViewModels
                 {
                     foreach (var c in selectedCustomers)
                     {
-                        await _unitOfWork.Customers.DeleteAsync(c);
+                        _unitOfWork.Customers.DeleteAsync(c);
                     }
 
                     _unitOfWork.Complete();
@@ -194,16 +194,16 @@ namespace RetailManagementSystem.ViewModels
         {
             if(parameter is not Customer customer)
                 return;
-            var editVM = new CustomerVM
-            {
-                Id = customer.Id,
-                Username = customer.Username,
-                Email =customer.Email,
-                Phone = customer.Phone,
-                Address = customer.Address,
-                Country = customer.Country
+            var editVM = App.GetService<CustomerVM>();
 
-            };
+                editVM.Id = customer.Id;
+                editVM.Username = customer.Username;
+                editVM.Email = customer.Email;
+                editVM.Phone = customer.Phone;
+                editVM.Address = customer.Address;
+                editVM.Country = customer.Country;
+
+            
             var editWindow = new EditCustomer { DataContext = editVM };
             editWindow.ShowDialog();
 
@@ -278,7 +278,7 @@ namespace RetailManagementSystem.ViewModels
                     Address = Address,
                     Country = Country
                 };
-                    await _unitOfWork.Customers.UpdateAsync(updatedCustomer);
+                     _unitOfWork.Customers.UpdateAsync(updatedCustomer);
                     _unitOfWork.Complete();
                     MessageBox.Show("Customer updated successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
@@ -305,7 +305,7 @@ namespace RetailManagementSystem.ViewModels
             {
                 try
                 {
-                    await _unitOfWork.Customers.DeleteAsync(customer);
+                    _unitOfWork.Customers.DeleteAsync(customer);
                     _unitOfWork.Complete();
                     await LoadPagedCustomersAsync();
                     MessageBox.Show("Customer deleted successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);

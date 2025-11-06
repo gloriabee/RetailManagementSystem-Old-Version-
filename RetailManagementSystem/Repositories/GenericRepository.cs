@@ -23,7 +23,7 @@ namespace RetailManagementSystem.Repositories
            await _context.Set<TEntity>().AddAsync(entity);
         }
 
-        public async Task DeleteAsync(TEntity entity)
+        public void DeleteAsync(TEntity entity)
         {
            _context.Set<TEntity>().Remove(entity);
         }
@@ -38,9 +38,10 @@ namespace RetailManagementSystem.Repositories
             return await _context.Set<TEntity>().ToListAsync();
         }
 
-        public async Task UpdateAsync(TEntity entity)
+        public void UpdateAsync(TEntity entity)
         {
-           _context.Set<TEntity>().Update(entity);
+           _context.Entry(entity).State = EntityState.Modified;
+         
         }
 
 

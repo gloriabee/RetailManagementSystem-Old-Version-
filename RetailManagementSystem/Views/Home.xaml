@@ -43,10 +43,5 @@
                                          TopCustomers="{Binding TopCustomers}"
                                           />
         </Grid>
-
-      
-        
-
-
     </Grid>
 </UserControl>
