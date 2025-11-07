@@ -13,6 +13,7 @@ namespace RetailManagementSystem.Interfaces
       IProductRepository Products { get; }
       IOrderRepository Orders { get; }
       int Complete();
-      
+      Task<int> CompleteAsync();
+
     }
 }

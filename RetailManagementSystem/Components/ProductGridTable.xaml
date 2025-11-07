@@ -24,7 +24,10 @@ ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, 
                         <Border
             Background="Transparent">
                             <CheckBox
-              IsChecked="{Binding DataContext.IsAllItems1Selected}" />
+IsChecked="{Binding DataContext.IsAllItemsSelected,
+            RelativeSource={RelativeSource AncestorType=UserControl},
+            Mode=TwoWay,
+            UpdateSourceTrigger=PropertyChanged}" />
                         </Border>
                     </DataGridCheckBoxColumn.Header>
                     <DataGridCheckBoxColumn.HeaderStyle>
@@ -78,7 +81,9 @@ ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, 
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
 
                                 <Button
-                        
+                        Command="{Binding RelativeSource={RelativeSource AncestorType=UserControl},
+                                    Path=EditCommand}"
+                        CommandParameter="{Binding}"
                         Content="Edit"
                         Style="{StaticResource MaterialDesignOutlinedLightButton}"
                         Foreground="#111111"
@@ -86,6 +91,9 @@ ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, 
                     />
                                 <Button
                          Content="Delete"
+                         Command="{Binding RelativeSource={RelativeSource AncestorType=UserControl},
+                                    Path=DeleteCommand}" 
+                         CommandParameter="{Binding}"
                          Style="{StaticResource MaterialDesignOutlinedLightButton}"
                          Foreground="#c42c52"
                           Margin="0,0,5,0"

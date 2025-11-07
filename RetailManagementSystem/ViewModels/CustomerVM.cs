@@ -160,10 +160,10 @@ namespace RetailManagementSystem.ViewModels
                 {
                     foreach (var c in selectedCustomers)
                     {
-                        _unitOfWork.Customers.DeleteAsync(c);
+                        await _unitOfWork.Customers.DeleteByIdAsync(c.Id);
                     }
 
-                    _unitOfWork.Complete();
+                    await _unitOfWork.CompleteAsync();
                     await LoadPagedCustomersAsync();
                     MessageBox.Show("Customers deleted successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
 
@@ -192,18 +192,17 @@ namespace RetailManagementSystem.ViewModels
 
         private async Task ShowEditCustomerWindow(object parameter)
         {
-            if(parameter is not Customer customer)
+            if (parameter is not Customer customer)
                 return;
+
             var editVM = App.GetService<CustomerVM>();
+            editVM.Id = customer.Id;
+            editVM.Username = customer.Username;
+            editVM.Email = customer.Email;
+            editVM.Phone = customer.Phone;
+            editVM.Address = customer.Address;
+            editVM.Country = customer.Country;
 
-                editVM.Id = customer.Id;
-                editVM.Username = customer.Username;
-                editVM.Email = customer.Email;
-                editVM.Phone = customer.Phone;
-                editVM.Address = customer.Address;
-                editVM.Country = customer.Country;
-
-            
             var editWindow = new EditCustomer { DataContext = editVM };
             editWindow.ShowDialog();
 
@@ -251,7 +250,7 @@ namespace RetailManagementSystem.ViewModels
                 };
 
                 await _unitOfWork.Customers.AddAsync(newCustomer);
-                _unitOfWork.Complete();
+                await _unitOfWork.CompleteAsync();
 
                 ClearInputs();
                 await LoadPagedCustomersAsync();
@@ -267,25 +266,28 @@ namespace RetailManagementSystem.ViewModels
         private async Task EditCustomerAsync(object parameter)
         {
 
-                try
-                {
+            try
+            {
                 var updatedCustomer = new Customer
                 {
                     Id = Id,
-                    Username = Username,
+                    Username= Username,
                     Email = Email,
                     Phone = Phone,
                     Address = Address,
                     Country = Country
                 };
-                     _unitOfWork.Customers.UpdateAsync(updatedCustomer);
-                    _unitOfWork.Complete();
-                    MessageBox.Show("Customer updated successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error updating customer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                _unitOfWork.Customers.Update(updatedCustomer);
+                await _unitOfWork.CompleteAsync();
+                await LoadPagedCustomersAsync();
+                MessageBox.Show("Product updated successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error updating customer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
+
             }
               
         
@@ -305,9 +307,8 @@ namespace RetailManagementSystem.ViewModels
             {
                 try
                 {
-                    _unitOfWork.Customers.DeleteAsync(customer);
-                    _unitOfWork.Complete();
-                    await LoadPagedCustomersAsync();
+                    await _unitOfWork.Customers.DeleteByIdAsync(customer.Id);
+                    await _unitOfWork.CompleteAsync();
                     MessageBox.Show("Customer deleted successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 catch (Exception ex)

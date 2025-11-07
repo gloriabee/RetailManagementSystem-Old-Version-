@@ -25,10 +25,10 @@ namespace RetailManagementSystem
         private void ConfigureServices(ServiceCollection services)
         {
             // Register Database context
-            services.AddScoped<RetailDbContext>();
+            services.AddTransient<RetailDbContext>();
 
             // Unit of Work and Repositories
-            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddTransient<IUnitOfWork, UnitOfWork>();
 
             // Register ViewModels 
             services.AddTransient<CustomerVM>();

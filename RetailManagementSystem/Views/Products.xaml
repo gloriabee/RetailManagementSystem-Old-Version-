@@ -54,6 +54,7 @@
                   Width="100" Height="35"
                   Foreground="White"
                   Background="#C24C52"
+                  Command="{Binding MultipleDeleteCommand}"
                >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <materialDesign:PackIcon Kind="TrashCanOutline" Width="20" Height="20" Margin="0,0,5,0"/>
@@ -73,7 +74,11 @@
           materialDesign:HintAssist.Hint="Type ID or Product to search"
           HorizontalAlignment="Right"/>
 
-        <components:ProductGridTable Grid.Row="2" ItemsSource="{Binding Products}"/>
+        <components:ProductGridTable 
+            Grid.Row="2"
+            ItemsSource="{Binding Products}"
+            EditCommand="{Binding EditCommand}"
+            DeleteCommand="{Binding DeleteCommand}"/>
 
         <!-- Pagination footer -->
         <components:Pagination Grid.Row="3" Margin="0,10,0,0" DataContext="{Binding Pagination}"/>

@@ -13,8 +13,8 @@ namespace RetailManagementSystem.Interfaces
         Task<TEntity?> GetByIdAsync(int id);
         Task<List<TEntity>> FindAsync(Expression<Func<TEntity, bool>> predicate);
         Task AddAsync(TEntity entity);
-        void UpdateAsync(TEntity entity);
-        void DeleteAsync(TEntity entity);
+        void Update(TEntity entity);
+        Task DeleteByIdAsync(int id);
         
 
     }

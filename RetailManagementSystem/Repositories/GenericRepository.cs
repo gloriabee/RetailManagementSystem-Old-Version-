@@ -23,10 +23,7 @@ namespace RetailManagementSystem.Repositories
            await _context.Set<TEntity>().AddAsync(entity);
         }
 
-        public void DeleteAsync(TEntity entity)
-        {
-           _context.Set<TEntity>().Remove(entity);
-        }
+       
 
         public async Task<List<TEntity>> FindAsync(Expression<Func<TEntity, bool>> predicate)
         {
@@ -38,7 +35,7 @@ namespace RetailManagementSystem.Repositories
             return await _context.Set<TEntity>().ToListAsync();
         }
 
-        public void UpdateAsync(TEntity entity)
+        public void Update(TEntity entity)
         {
            _context.Entry(entity).State = EntityState.Modified;
          
@@ -48,6 +45,16 @@ namespace RetailManagementSystem.Repositories
         public async Task<TEntity?> GetByIdAsync(int id)
         {
             return await _context.Set<TEntity>().FindAsync(id);
+        }
+
+        public async Task DeleteByIdAsync(int id)
+        {
+            var item=await _context.Set<TEntity>().FindAsync(id);
+            if (item != null)
+            {
+                _context.Set<TEntity>().Remove(item);
+            }
+           
         }
     }
 }

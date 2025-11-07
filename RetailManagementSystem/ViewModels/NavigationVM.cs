@@ -21,10 +21,10 @@ namespace RetailManagementSystem.ViewModels
 
         public ICommand OrdersCommand { get; set; }
 
-        private void Home(object obj) => CurrentView = new HomeVM();
+        private void Home(object obj) => CurrentView = App.GetService<HomeVM>();
         private void Customer(object obj) => CurrentView = App.GetService<CustomerVM>();
-        private void Product(object obj) => CurrentView = new ProductVM();
-        private void Order(object obj) => CurrentView = new OrderVM();
+        private void Product(object obj) => CurrentView = App.GetService<ProductVM>();
+        private void Order(object obj) => CurrentView = App.GetService<OrderVM>();
 
         public NavigationVM()
         {

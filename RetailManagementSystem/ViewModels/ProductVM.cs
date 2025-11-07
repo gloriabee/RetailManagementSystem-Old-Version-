@@ -17,7 +17,7 @@ namespace RetailManagementSystem.ViewModels
 {
     public class ProductVM : ViewModelBase
     {
-        private readonly UnitOfWork _unitOfWork;
+        private readonly IUnitOfWork _unitOfWork;
         
         public PaginationVM Pagination { get; set; } = new PaginationVM();
 
@@ -38,6 +38,15 @@ namespace RetailManagementSystem.ViewModels
         public ObservableCollection<Product> Products { get; set; } = new ObservableCollection<Product>();
 
         // Fields for input/edit
+
+        private int _id;
+        public int Id
+        {
+            get => _id;
+            set { _id = value; OnPropertyChanged(nameof(Id)); }
+        }
+
+
         private string _productName;
         public string ProductName
         {
@@ -76,26 +85,62 @@ namespace RetailManagementSystem.ViewModels
                 OnPropertyChanged(nameof(SelectedCategoryName));
             }
         }
-        public Product SelectedProduct { get; set; }
-        public ObservableCollection<string> Categories { get; set; } 
+        private Product _selectedProduct;
+        public Product SelectedProduct
+        {
+            get => _selectedProduct;
+            set
+            {
+                _selectedProduct = value;
+                OnPropertyChanged(nameof(SelectedProduct));
+            }
+        }
+
+
+        public ObservableCollection<string> Categories { get; set; }
+
+        private bool _isAllItemsSelected;
+        public bool IsAllItemsSelected
+        {
+            get => _isAllItemsSelected;
+            set
+            {
+                if(_isAllItemsSelected != value)
+                {
+                    _isAllItemsSelected = value;
+                    OnPropertyChanged(nameof(IsAllItemsSelected));
+
+                    foreach(var product in Products)
+                    {
+                        product.IsSelected = value;
+                    }
+                }
+            }
+        }
 
         // Commands 
         public ICommand ShowWindowCommand { get; }
         public ICommand AddProductCommand { get; }
-        public ICommand EditProductCommand { get; }
-        public ICommand DeleteProductCommand { get; }
+        public ICommand EditCommand { get; }
+        public ICommand SaveCommand { get; }
+        public ICommand DeleteCommand { get; }
+        public ICommand MultipleDeleteCommand { get; }
         public ICommand RefreshCommand { get; }
 
 
-        public ProductVM()
+        public ProductVM(IUnitOfWork unitOfWork)
         {
-           _unitOfWork= new UnitOfWork(new RetailDbContext());
+            _unitOfWork = unitOfWork;
+
             Categories = new ObservableCollection<string>(_unitOfWork.Products.GetAllCategories());
             ShowWindowCommand = new RelayCommand(_ => ShowAddProductWindow());
             AddProductCommand = new RelayCommand(async param => await AddProductAsync(param));
-            EditProductCommand = new RelayCommand(async _ => await EditProductAsync(), _ => SelectedProduct != null);
-            DeleteProductCommand = new RelayCommand(async _ => await DeleteProductAsync(), _ => SelectedProduct != null);
+            EditCommand = new RelayCommand(async param => await ShowEditProductWindow(param));
+            SaveCommand = new RelayCommand(async param => await EditProductAsync(param));
+            DeleteCommand = new RelayCommand(async param => await DeleteProductAsync(param));
+            MultipleDeleteCommand = new RelayCommand(async _ => await DeleteSelectedProductAsync(), _ => Products.Any(p => p.IsSelected));
             RefreshCommand = new RelayCommand(async _ => await LoadPagedProductsAsync());
+
 
             Pagination.PropertyChanged += async (s, e) =>
             {
@@ -106,7 +151,7 @@ namespace RetailManagementSystem.ViewModels
             _ = LoadPagedProductsAsync();
         }
 
-       
+      
 
         private void ShowAddProductWindow()
         {
@@ -120,6 +165,49 @@ namespace RetailManagementSystem.ViewModels
                 MessageBox.Show($"Error opening Add Product window: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private async Task ShowEditProductWindow(object parameter)
+        {
+            if (parameter is not Product product)
+                return;
+
+            var editVM= App.GetService<ProductVM>();
+            editVM.Id = product.Id;
+            editVM.ProductName = product.ProductName;
+            editVM.ProductDescription = product.Description;
+            editVM.ProductCategory = product.Category;
+            editVM.ProductPrice = product.Price;
+
+            var editWindow = new EditProduct { DataContext = editVM };
+            editWindow.ShowDialog();
+
+            await LoadPagedProductsAsync();
+        }
+
+        private async Task EditProductAsync(object parameter)
+        {
+            try
+            {
+                var updatedProduct= new Product
+                { 
+                    Id= Id,
+                    ProductName = ProductName,
+                    Description = ProductDescription,
+                    Category = ProductCategory,
+                    Price = ProductPrice
+                };
+                _unitOfWork.Products.Update(updatedProduct);
+                await _unitOfWork.CompleteAsync();
+                await LoadPagedProductsAsync();
+                MessageBox.Show("Product updated successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+
+            catch(Exception ex)
+            {
+                MessageBox.Show($"Error editing product: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
 
         private async Task LoadPagedProductsAsync()
         {
@@ -160,7 +248,7 @@ namespace RetailManagementSystem.ViewModels
                 };
 
                 await _unitOfWork.Products.AddAsync(newProduct);
-                _unitOfWork.Complete();
+                await _unitOfWork.CompleteAsync();
 
                 ClearInputs();
                 await LoadPagedProductsAsync();
@@ -174,64 +262,75 @@ namespace RetailManagementSystem.ViewModels
             }
         }
 
-      
-        private async Task EditProductAsync()
-        {
-           if(SelectedProduct == null)
-            {
-                MessageBox.Show("Please select a product to edit.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            try
-            {
-                SelectedProduct.ProductName= ProductName ?? SelectedProduct.ProductName;
-                SelectedProduct.Description = ProductDescription ?? SelectedProduct.Description;
-                SelectedProduct.Category = ProductCategory ?? SelectedProduct.Category;
-                SelectedProduct.Price = ProductPrice;
-
-                _unitOfWork.Products.UpdateAsync(SelectedProduct);
-                _unitOfWork.Complete();
-
-                await LoadPagedProductsAsync();
-                MessageBox.Show("Product updated successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-
-            catch(Exception ex)
-            {
-                MessageBox.Show($"Error updating product: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
+  
 
        
-        private async Task DeleteProductAsync()
+        private async Task DeleteProductAsync(Object parameter)
         {
-            if (SelectedProduct == null)
+            if(parameter is not Product product)
             {
                 MessageBox.Show("Please select a product to delete.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
+
             }
 
-            var confirm = MessageBox.Show($"Are you sure you want to delete '{SelectedProduct.ProductName}'?",
+            var confirm = MessageBox.Show($"Are you sure you want to delete '{product.ProductName}'?",
                 "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
-            if(confirm== MessageBoxResult.Yes)
+            if (confirm == MessageBoxResult.Yes)
             {
                 try
                 {
-                     _unitOfWork.Products.DeleteAsync(SelectedProduct);
-                    _unitOfWork.Complete();
+                    await _unitOfWork.Products.DeleteByIdAsync(product.Id);
+                    await _unitOfWork.CompleteAsync();
                     await LoadPagedProductsAsync();
-                    MessageBox.Show("Product deleted successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("Customer deleted successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     MessageBox.Show($"Error deleting product: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
 
-           
         }
+
+        private async Task DeleteSelectedProductAsync()
+        {
+            var selectedProducts = Products.Where(p => p.IsSelected).ToList();
+
+            if (!selectedProducts.Any())
+            {
+                MessageBox.Show("No Products selected", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var result = MessageBox.Show(
+                $"Are you sure to delete {selectedProducts.Count} selected products?",
+                "Confirm Delete",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning
+                );
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    foreach (var p in selectedProducts)
+                    {
+                       await _unitOfWork.Products.DeleteByIdAsync(p.Id);
+                    }
+
+                    await _unitOfWork.CompleteAsync();
+                    await LoadPagedProductsAsync();
+                    MessageBox.Show("Products deleted successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error deleting customers: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            }
 
 
         private void ClearInputs()
