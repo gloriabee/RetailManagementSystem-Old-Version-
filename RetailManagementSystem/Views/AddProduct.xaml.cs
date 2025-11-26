@@ -23,5 +23,7 @@ namespace RetailManagementSystem.Views
         {
             InitializeComponent();
         }
+
+        
     }
 }

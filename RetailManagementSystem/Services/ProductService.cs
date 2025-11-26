@@ -119,22 +119,22 @@ namespace RetailManagementSystem.Services
         }
 
         // ွGet Top Products
-        public List<TopCategoryDto> GetTopCategories(int count)
-        {
-            var topCategories = _context.Products
-                .GroupBy(p => p.Category)
-                .Select(g => new TopCategoryDto
-                {
-                    Category = g.Key,
-                    TotalProducts = g.Count()
+        //public List<TopCategoryDto> GetTopCategories(int count)
+        //{
+        //    var topCategories = _context.Products
+        //        .GroupBy(p => p.Category)
+        //        .Select(g => new TopCategoryDto
+        //        {
+        //            Category = g.Key,
+        //            TotalProducts = g.Count()
 
-                }
-                )
-        .OrderByDescending(x => x.TotalProducts)
-        .Take(count)
-        .ToList();
+        //        }
+        //        )
+        //.OrderByDescending(x => x.TotalProducts)
+        //.Take(count)
+        //.ToList();
 
-            return topCategories;
-        }
+        //    return topCategories;
+        //}
     }
 }

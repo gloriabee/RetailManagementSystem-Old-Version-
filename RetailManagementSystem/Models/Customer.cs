@@ -17,6 +17,12 @@ public partial class Customer : INotifyPropertyChanged
 
     public string Address { get; set; } = null!;
 
+    // Adding new columns for location 
+    public string City { get; set; } = null!;
+    public string Region { get; set; } = null!;
+    public string PostalCode { get; set; } = null!;
+
+
     public string Country { get; set; } = null!;
 
     public DateTime? CreatedAt { get; set; } 

@@ -26,6 +26,8 @@ public partial class RetailDbContext : DbContext
 
     public virtual DbSet<OrderDetail> OrderDetails { get; set; }
 
+    //public virtual DbSet<Category> Categories{get; set; }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         if (!optionsBuilder.IsConfigured)
@@ -74,6 +76,19 @@ public partial class RetailDbContext : DbContext
                 .IsUnicode(false);
             entity.Property(e => e.Username)
                 .HasMaxLength(50)
+                .IsUnicode(false);
+
+            // New properties for location
+            entity.Property(e => e.City)
+                .HasMaxLength(15)
+                .IsUnicode(false);
+               
+            entity.Property(e => e.Region)
+                .HasMaxLength(15)
+                .IsUnicode(false);
+
+            entity.Property(e => e.PostalCode)
+                .HasMaxLength(10)
                 .IsUnicode(false);
         });
 

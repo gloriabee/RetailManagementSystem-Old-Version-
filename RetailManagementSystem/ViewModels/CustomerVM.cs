@@ -134,7 +134,7 @@ namespace RetailManagementSystem.ViewModels
                     await LoadPagedCustomersAsync();
             };
 
-            _ = LoadPagedCustomersAsync();
+            _= LoadPagedCustomersAsync();
         }
 
         private async Task DeleteSelectedCustomerAsync()

@@ -49,8 +49,8 @@ namespace RetailManagementSystem.ViewModels
 
 
             // Top 5 categories by products (chart)
-            var topCategories = _productService.GetTopCategories(5); 
-            LoadTopCategoriesChart(topCategories);
+            //var topCategories = _productService.GetTopCategories(5); 
+            //LoadTopCategoriesChart(topCategories);
 
 
             OnPropertyChanged(nameof(totalProducts));
