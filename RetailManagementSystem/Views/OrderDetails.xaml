@@ -19,12 +19,12 @@
 
             <!-- Header -->
             <Grid Grid.Row="0" Margin="20,0,0,20">
-                <Grid.ColumnDefinitions>
+                <!--<Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Left section -->
+                --><!-- Left section --><!--
                 <StackPanel Grid.Column="0">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="Order Id: " Style="{StaticResource MaterialDesignHeadline6TextBlock}" Foreground="#111"/>
@@ -35,7 +35,12 @@
                         <TextBlock Text="{Binding Order.OrderDate}" Style="{StaticResource MaterialDesignBody2TextBlock}" Foreground="#111"/>
                     </StackPanel>
 
-                </StackPanel>
+                </StackPanel>-->
+
+                <TextBlock 
+                    Text="{Binding Order.OrderId, StringFormat=Order Details: Id {0}}"
+                    Style="{StaticResource MaterialDesignHeadline6TextBlock}" 
+                    Foreground="#111"/>
 
 
             </Grid>

@@ -13,8 +13,9 @@ public partial class Product : INotifyPropertyChanged
 
     public string? Description { get; set; }
 
-    public string Category { get; set; } = null!;
+    public string? Category { get; set; }
 
+    //[Column(TypeName = "decimal(6,2)")]
     public decimal Price { get; set; }
 
     public DateTime? CreatedAt { get; set; }

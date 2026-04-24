@@ -54,9 +54,9 @@ IsChecked="{Binding DataContext.IsAllItemsSelected,
 
 
                 <!-- Description -->
-                <DataGridTextColumn
+                <!--<DataGridTextColumn
     Binding="{Binding Description}"
-    Header="Description" />
+    Header="Description" />-->
 
 
                 <!-- Category -->

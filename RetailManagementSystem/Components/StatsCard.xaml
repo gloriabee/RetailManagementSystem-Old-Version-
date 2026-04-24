@@ -19,7 +19,7 @@
 
                 <StackPanel  Margin="10,0,0,0" VerticalAlignment="Top">
                     <TextBlock Text="{Binding Title, ElementName=root}" FontWeight="Bold" FontSize="12" Foreground="Gray" Margin="0,0,0,10"/>
-                    <TextBlock Text="{Binding Value, ElementName=root}" FontWeight="Bold" FontSize="24" Foreground="Black"/>
+                    <TextBlock Text="{Binding Value, ElementName=root}" FontWeight="Bold" FontSize="16" Foreground="Black"/>
                 </StackPanel>
             </Grid>
         </Border>

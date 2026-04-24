@@ -56,14 +56,14 @@
 
                 <!-- Ordered Date Column -->
                 <DataGridTextColumn
-                  Binding="{Binding OrderDate}"
+                  Binding="{Binding OrderDate, StringFormat={}{0:MM/dd/yyyy}}"
                   Header="Date" />
                 
                 
                 <!-- Address -->
-                <DataGridTextColumn
+                <!--<DataGridTextColumn
                       Binding="{Binding Address}"
-                      Header="Address" />
+                      Header="Address" />-->
 
 
                 <!-- Total price -->

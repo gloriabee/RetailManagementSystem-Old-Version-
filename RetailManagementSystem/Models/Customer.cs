@@ -13,18 +13,17 @@ public partial class Customer : INotifyPropertyChanged
 
     public string Email { get; set; } = null!;
 
-    public string Phone { get; set; } = null!;
+    public string? Phone { get; set; }
 
-    public string Address { get; set; } = null!;
+    public string? Address { get; set; }
 
     // Adding new columns for location 
-    public string City { get; set; } = null!;
-    public string Region { get; set; } = null!;
-    public string PostalCode { get; set; } = null!;
+    public string? City { get; set; }
+    public string? Region { get; set; }
+    public string? PostalCode { get; set; }
 
 
-    public string Country { get; set; } = null!;
-
+    public string? Country { get; set; }
     public DateTime? CreatedAt { get; set; } 
 
     public DateTime? UpdatedAt { get; set; }
