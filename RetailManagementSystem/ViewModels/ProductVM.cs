@@ -47,22 +47,22 @@ namespace RetailManagementSystem.ViewModels
             LastPageCommand = new RelayCommand(_ => GoToLastPage(), _ => CurrentPage < TotalPages);
             NextPageCommand = new RelayCommand(_ => GoToNextPage(), _ => CurrentPage < TotalPages);
             PrevPageCommand = new RelayCommand(_ => GoToPrevPage(), _ => CurrentPage > 1);
-            ChangePageSizeCommand = new RelayCommand(param =>
-            {
-                if (int.TryParse(param?.ToString(), out int newSize))
-                {
-                    PageSize = newSize;
-                    CurrentPage = 1;
-                    LoadProducts();
-                }
-            });
+            //ChangePageSizeCommand = new RelayCommand(param =>
+            //{
+            //    if (int.TryParse(param?.ToString(), out int newSize))
+            //    {
+            //        PageSize = newSize;
+            //        CurrentPage = 1;
+            //        LoadProducts();
+            //    }
+            //});
 
-            RefreshCommand = new RelayCommand(_ => LoadProducts());
-            ShowWindowCommand = new RelayCommand(_ => ShowAddProductWindow());
-            AddProductCommand = new RelayCommand(AddProduct);
-            UpdateCommand = new RelayCommand(UpdateProduct);
-            DeleteCommand = new RelayCommand(DeleteProduct);
-            DeleteAllCommand = new RelayCommand(_ => DeleteSelectedProducts());
+            //RefreshCommand = new RelayCommand(_ => LoadProducts());
+            //ShowWindowCommand = new RelayCommand(_ => ShowAddProductWindow());
+            //AddProductCommand = new RelayCommand(AddProduct);
+            //UpdateCommand = new RelayCommand(UpdateProduct);
+            //DeleteCommand = new RelayCommand(DeleteProduct);
+            //DeleteAllCommand = new RelayCommand(_ => DeleteSelectedProducts());
 
             LoadProducts();
         }

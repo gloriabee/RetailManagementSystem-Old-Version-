@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -15,11 +16,80 @@ namespace RetailManagementSystem.ViewModels
         private readonly CustomerService _customerService;
 
         public int Id { get; set; }
-        public string Username { get; set; }
-        public string Email { get; set; }
-        public string Phone { get; set; }
-        public string Address { get; set; }
-        public string Country { get; set; }
+
+        private string _username;
+
+        [Required (ErrorMessage = "Username is required")]
+        public string Username
+        {
+            get => _username;
+            set
+            {
+                _username = value;
+                Validate(nameof(Username), _username);
+                OnPropertyChanged();
+            }
+        }
+
+        private string _email;
+        public string Email
+        {
+            get => _email;
+            set
+            {
+                if (_email != value)
+                {
+                    _email = value;
+                    OnPropertyChanged();
+                    Validate(nameof(Email), _email);
+                }
+            }
+        }
+
+        private string _phone;
+        public string Phone
+        {
+            get => _phone;
+            set
+            {
+                if (_phone != value)
+                {
+                    _phone = value;
+                    OnPropertyChanged();
+                    Validate(nameof(Phone), _phone);
+                }
+            }
+        }
+
+        private string _address;
+        public string Address
+        {
+            get => _address;
+            set
+            {
+                if (_address != value)
+                {
+                    _address = value;
+                    OnPropertyChanged();
+                    Validate(nameof(Address), _address);
+                }
+            }
+        }
+
+        private string _country;
+        public string Country
+        {
+            get => _country;
+            set
+            {
+                if (_country != value)
+                {
+                    _country = value;
+                    OnPropertyChanged();
+                    Validate(nameof(Country), _country);
+                }
+            }
+        }
 
        
 
@@ -31,27 +101,32 @@ namespace RetailManagementSystem.ViewModels
             //TopCustomers= new ObservableCollection<TopCustomerDto>();
 
             // Initialize commands
-            FirstPageCommand = new RelayCommand(_ => GoToFirstPage(), _ => CurrentPage > 1);
-            LastPageCommand = new RelayCommand(_ => GoToLastPage(), _ => CurrentPage < TotalPages);
-            NextPageCommand = new RelayCommand(_ => GoToNextPage(), _ => CurrentPage < TotalPages);
-            PrevPageCommand = new RelayCommand(_ => GoToPrevPage(), _ => CurrentPage > 1);
-            ChangePageSizeCommand = new RelayCommand(param =>
-            {
-                if (int.TryParse(param?.ToString(), out int newSize))
-                {
-                    PageSize = newSize;
-                    CurrentPage = 1;
-                    LoadCustomers();
-                }
-            });
-            RefreshCommand = new RelayCommand(_ => LoadCustomers());
-            ShowWindowCommand = new RelayCommand(_ => ShowAddCustomerWindow());
-            AddCustomerCommand = new RelayCommand(AddCustomer);
-            UpdateCommand = new RelayCommand(UpdateCustomer);
-            DeleteCommand = new RelayCommand(DeleteCustomer);
-            DeleteAllCommand = new RelayCommand(_ => DeleteSelectedCustomers());
-            LoadCustomers();
+            //FirstPageCommand = new RelayCommand(_ => GoToFirstPage(), _ => CurrentPage > 1);
+            //LastPageCommand = new RelayCommand(_ => GoToLastPage(), _ => CurrentPage < TotalPages);
+            //NextPageCommand = new RelayCommand(_ => GoToNextPage(), _ => CurrentPage < TotalPages);
+            //PrevPageCommand = new RelayCommand(_ => GoToPrevPage(), _ => CurrentPage > 1);
+            //ChangePageSizeCommand = new RelayCommand(param =>
+            //{
+            //    if (int.TryParse(param?.ToString(), out int newSize))
+            //    {
+            //        PageSize = newSize;
+            //        CurrentPage = 1;
+            //        LoadCustomers();
+            //    }
+            //});
+            //RefreshCommand = new RelayCommand(_ => LoadCustomers());
+            //ShowWindowCommand = new RelayCommand(_ => ShowAddCustomerWindow());
+            //AddCustomerCommand = new RelayCommand(AddCustomer,canAdd);
+            //UpdateCommand = new RelayCommand(UpdateCustomer);
+            //DeleteCommand = new RelayCommand(DeleteCustomer);
+            //DeleteAllCommand = new RelayCommand(_ => DeleteSelectedCustomers());
+            //LoadCustomers();
             //LoadTopCustomers();
+        }
+
+        private bool canAdd(object obj)
+        {
+            return Validator.TryValidateObject(this, new ValidationContext(this), null);
         }
 
         //private void LoadTopCustomers()

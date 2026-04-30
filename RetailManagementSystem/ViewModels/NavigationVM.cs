@@ -28,10 +28,10 @@ namespace RetailManagementSystem.ViewModels
 
         public NavigationVM()
         {
-            HomeCommand = new RelayCommand(Home);
-            CustomersCommand = new RelayCommand(Customer);
-            ProductsCommand = new RelayCommand(Product);
-            OrdersCommand = new RelayCommand(Order);
+            //HomeCommand = new RelayCommand(Home);
+            //CustomersCommand = new RelayCommand(Customer);
+            //ProductsCommand = new RelayCommand(Product);
+            //OrdersCommand = new RelayCommand(Order);
 
 
             // Startup Page

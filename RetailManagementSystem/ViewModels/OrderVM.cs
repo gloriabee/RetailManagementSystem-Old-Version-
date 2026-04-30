@@ -36,9 +36,9 @@ namespace RetailManagementSystem.ViewModels
             _orderRepository =OrderRepository.Create();
 
             // Initialize commands
-            ShowWindowCommand = new RelayCommand(_ => ShowAddOrderWindow());
-            AddProductCommand = new RelayCommand(_ => AddProduct());
-            AddOrderCommand = new RelayCommand(AddOrder);
+            //ShowWindowCommand = new RelayCommand(_ => ShowAddOrderWindow());
+            //AddProductCommand = new RelayCommand(_ => AddProduct());
+            //AddOrderCommand = new RelayCommand(AddOrder);
             ShowOrderDetailsCommand = new RelayCommand<OrderDetailsDto>(orderCustomer =>
             {
                 if (orderCustomer == null) return;
